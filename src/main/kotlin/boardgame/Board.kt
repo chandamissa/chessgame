@@ -13,4 +13,9 @@ class Board (
     fun piece(position: Position): Piece? {
         return pieces[position.row][position.col]
     }
+
+    fun placePiece(piece: Piece, position: Position) {
+        pieces[position.row][position.col] = piece
+        piece.position = position
+    }
 }

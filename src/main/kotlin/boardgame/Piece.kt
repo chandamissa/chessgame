@@ -1,7 +1,7 @@
 package chandamissa.boardgame
 
 abstract class Piece(protected val board: Board) {
-    protected var position: Position? = null
+    var position: Position? = null
 
     // Função abstrata
     abstract fun possibleMoves(): Array<BooleanArray>
