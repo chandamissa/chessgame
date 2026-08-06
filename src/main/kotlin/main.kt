@@ -1,8 +1,11 @@
-package chandamissa
-
 import chess.ChessMatch
-import chandamissa.ui.*
-import pt.isel.canvas.*
+import pt.isel.canvas.BLACK
+import pt.isel.canvas.Canvas
+import pt.isel.canvas.onStart
+import ui.CANVAS_SIZE
+import ui.UI.printBoard
+import ui.drawPieces
+import ui.printBoard
 
 fun main() {
     val chessMatch = ChessMatch()

@@ -29,8 +29,18 @@ class ChessMatch {
     }
 
     private fun initialSetup() {
-        placeNewPiece('b', 6, Rook(board, Colour.WHITE))
-        placeNewPiece('e', 8, King(board, Colour.BLACK))
-        placeNewPiece('e', 1, King(board, Colour.WHITE))
+        placeNewPiece('c', 1, Rook(board, Colour.WHITE))
+        placeNewPiece('c', 2, Rook(board, Colour.WHITE))
+        placeNewPiece('d', 2, Rook(board, Colour.WHITE))
+        placeNewPiece('e', 2, Rook(board, Colour.WHITE))
+        placeNewPiece('e', 1, Rook(board, Colour.WHITE))
+        placeNewPiece('d', 1, King(board, Colour.WHITE))
+
+        placeNewPiece('c', 7, Rook(board, Colour.BLACK))
+        placeNewPiece('c', 8, Rook(board, Colour.BLACK))
+        placeNewPiece('d', 7, Rook(board, Colour.BLACK))
+        placeNewPiece('e', 7, Rook(board, Colour.BLACK))
+        placeNewPiece('e', 8, Rook(board, Colour.BLACK))
+        placeNewPiece('d', 8, King(board, Colour.BLACK))
     }
 }
