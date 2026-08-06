@@ -3,7 +3,6 @@ package chandamissa.chess
 import chandamissa.boardgame.Board
 import chandamissa.boardgame.Position
 import chandamissa.pieces.King
-import chandamissa.pieces.Rook
 
 class ChessMatch {
 
@@ -27,7 +26,6 @@ class ChessMatch {
     }
 
     private fun initialSetup() {
-        board.placePiece(Rook(board, Colour.WHITE), Position(2, 1))
         board.placePiece(King(board, Colour.BLACK), Position(0, 4))
         board.placePiece(King(board, Colour.WHITE), Position(7, 4))
     }

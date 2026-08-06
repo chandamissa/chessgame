@@ -24,6 +24,9 @@ fun printBoard(pieces: Array<Array<ChessPiece?>>) {
 
 private fun printPiece(piece: ChessPiece?) {
     if (piece == null) print("-")
-    else print(piece)
+    else  {
+        print(piece)
+
+    }
     print(" ")
 }
