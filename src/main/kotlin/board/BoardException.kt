@@ -1,4 +1,4 @@
-package chandamissa.boardgame
+package board
 
 class BoardException(
     msg: String,

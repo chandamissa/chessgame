@@ -1,4 +1,4 @@
-package chandamissa.boardgame
+package board
 
 abstract class Piece(protected val board: Board) {
     var position: Position? = null

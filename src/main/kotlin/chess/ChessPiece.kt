@@ -1,11 +1,11 @@
-package chandamissa.chess
+package chess
 
-import chandamissa.boardgame.Board
-import chandamissa.boardgame.Piece
+import board.Board
+import board.Piece
 
 abstract class ChessPiece(
     board: Board,
-    private val colour: Colour
+    val colour: Colour
 ) : Piece(board) {
 
     private var moveCount: Int = 0

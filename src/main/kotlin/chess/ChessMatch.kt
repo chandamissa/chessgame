@@ -1,8 +1,7 @@
-package chandamissa.chess
+package chess
 
-import chandamissa.boardgame.Board
-import chandamissa.boardgame.Position
-import chandamissa.pieces.King
+import board.*
+import chandamissa.pieces.*
 
 class ChessMatch {
 
@@ -25,8 +24,13 @@ class ChessMatch {
         return mat
     }
 
+    private fun placeNewPiece(column: Char, row: Int, piece: ChessPiece) {
+        board.placePiece(piece, ChessPosition(column, row).toPosition())
+    }
+
     private fun initialSetup() {
-        board.placePiece(King(board, Colour.BLACK), Position(0, 4))
-        board.placePiece(King(board, Colour.WHITE), Position(7, 4))
+        placeNewPiece('b', 6, Rook(board, Colour.WHITE))
+        placeNewPiece('e', 8, King(board, Colour.BLACK))
+        placeNewPiece('e', 1, King(board, Colour.WHITE))
     }
 }

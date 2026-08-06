@@ -1,10 +1,10 @@
 package chandamissa.pieces
 
-import chandamissa.boardgame.Board
-import chandamissa.chess.ChessPiece
-import chandamissa.chess.Colour
+import board.Board
+import chess.ChessPiece
+import chess.Colour
 
-class Rook (board: Board, colour: Colour) : ChessPiece(board, colour) {
+class Rook(board: Board, colour: Colour) : ChessPiece(board, colour) {
     override fun possibleMoves(): Array<BooleanArray> {
         TODO("Not yet implemented")
     }

@@ -1,4 +1,4 @@
-package chandamissa.boardgame
+package board
 
 class Board(
     val rows: Int,
@@ -29,7 +29,7 @@ class Board(
 
     fun placePiece(piece: Piece, position: Position) {
         if (thereIsAPiece(position)) {
-            throw BoardException("There is already a piece on position $position")
+            throw BoardException("There is already a piece on $position")
         }
         pieces[position.row][position.col] = piece
         piece.position = position

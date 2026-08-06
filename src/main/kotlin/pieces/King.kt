@@ -1,8 +1,8 @@
 package chandamissa.pieces
 
-import chandamissa.boardgame.Board
-import chandamissa.chess.ChessPiece
-import chandamissa.chess.Colour
+import board.Board
+import chess.ChessPiece
+import chess.Colour
 
 class King (board: Board, colour: Colour) : ChessPiece(board, colour) {
     override fun possibleMoves(): Array<BooleanArray> {
