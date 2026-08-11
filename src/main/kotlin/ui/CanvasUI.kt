@@ -1,7 +1,6 @@
 package ui
 
 import Cell
-import chandamissa.pieces.*
 import chess.ChessPiece
 import chess.Colour
 import drawCheckerboard

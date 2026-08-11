@@ -1,14 +1,19 @@
 package application
 
+import board.BoardException
+import chess.ChessException
 import chess.ChessMatch
 import ui.UI
 import ui.UI.printBoard
+import java.util.InputMismatchException
 
 fun main() {
     val chessMatch = ChessMatch()
 
     while (true) {
         try {
+            UI.clearScreen()
+
             printBoard(chessMatch.getPieces())
             println()
 
@@ -18,10 +23,24 @@ fun main() {
             print("Target: ")
             val target = UI.readChessPosition()
 
+            println()
+
             val capturedPiece = chessMatch.performChessMove(source, target)
 
+        } catch (e: ChessException) {
+            println("\nError: ${e.message}")
+            println("Press Enter to try again...")
+            readln()
+        } catch (e: BoardException) {
+            println("\nError: ${e.message}")
+            println("Press Enter to try again...")
+            readln()
+        } catch (e: InputMismatchException) {
+            println("\nError: ${e.message}")
+            println("Press Enter to try again...")
+            readln()
         } catch (e: RuntimeException) {
-            println("\nErro: ${e.message}")
+            println("\nUnexpected Error: ${e.message}")
             println("Press Enter to try again...")
             readln()
         }

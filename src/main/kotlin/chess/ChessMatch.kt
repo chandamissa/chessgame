@@ -1,7 +1,8 @@
 package chess
 
 import board.*
-import chandamissa.pieces.*
+import pieces.King
+import pieces.Rook
 
 class ChessMatch {
 

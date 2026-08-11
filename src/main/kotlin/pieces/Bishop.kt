@@ -1,4 +1,4 @@
-package chandamissa.pieces
+package pieces
 
 import board.Board
 import chess.ChessPiece

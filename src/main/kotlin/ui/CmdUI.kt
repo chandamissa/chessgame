@@ -24,6 +24,12 @@ object UI {
 //    const val ANSI_CYAN_BACKGROUND = "\u001B[46m"
 //    const val ANSI_WHITE_BACKGROUND = "\u001B[47m"
 
+    // https://stackoverflow.com/questions/46434108/clearing-the-console-in-kotlin
+    fun clearScreen() {
+        print("\u001b[H\u001b[2J")
+        System.out.flush()
+    }
+
     fun readChessPosition(): ChessPosition {
         return try {
             val s = readln()
