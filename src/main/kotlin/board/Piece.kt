@@ -6,8 +6,7 @@ abstract class Piece(protected val board: Board) {
     abstract fun possibleMoves(): Array<BooleanArray>
 
     fun possibleMove(position: Position): Boolean {
-        val movesMap = possibleMoves()
-        return movesMap[position.row][position.col]
+        return possibleMoves()[position.row][position.col]
     }
 
     fun isThereAnyPossibleMove(): Boolean {
@@ -15,7 +14,7 @@ abstract class Piece(protected val board: Board) {
 
         for (i in 0 until map.size) {
             for (j in 0 until map[i].size) {
-                if (map[i][j]) { // 'true'?
+                if (map[i][j]) {
                     return true
                 }
             }

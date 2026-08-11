@@ -1,6 +1,9 @@
 package chess
 
-import board.*
+import board.Board
+import board.BoardException
+import board.Piece
+import board.Position
 import pieces.King
 import pieces.Rook
 
@@ -25,14 +28,14 @@ class ChessMatch {
         return mat
     }
 
-    fun performChessMove(sourcePosition : ChessPosition, targetPosition : ChessPosition) : Piece? {
+    fun performChessMove(sourcePosition: ChessPosition, targetPosition: ChessPosition): Piece? {
         val source = sourcePosition.toPosition()
         val target = targetPosition.toPosition()
         validateSourcePosition(source)
         return makeMove(source, target)
     }
 
-    private fun makeMove(source: Position, target: Position) : Piece? {
+    private fun makeMove(source: Position, target: Position): Piece? {
         val piece = board.removePiece(source) ?: throw BoardException("No piece found at source position")
 
         val capturedPiece = board.removePiece(target)
@@ -42,9 +45,13 @@ class ChessMatch {
         return capturedPiece
     }
 
-    private fun validateSourcePosition(source: Position) {
-        if (!board.thereIsAPiece(source))
-            throw ChessException("There is no piece on source position: $source")
+    private fun validateSourcePosition(position: Position) {
+        val piece = board.piece(position)
+            ?: throw ChessException("There is no piece on source position")
+
+        if (!piece.isThereAnyPossibleMove()) {
+            throw ChessException("There is no possible moves for the chosen piece")
+        }
     }
 
     private fun placeNewPiece(column: Char, row: Int, piece: ChessPiece) {
