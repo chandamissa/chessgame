@@ -35,6 +35,19 @@ class Board(
         piece.position = position
     }
 
+    fun removePiece(position: Position) : Piece? {
+        if (!positionExists(position)) {
+            throw BoardException("Position not on the board")
+        }
+        if (piece(position) == null) return null
+
+        val auxPiece = piece(position)
+        auxPiece?.position = null
+        pieces[position.row][position.col] = null
+
+        return auxPiece
+    }
+
     fun positionExists(row: Int, column: Int) =
         row in 0..<rows && column >= 0 && column < columns
 

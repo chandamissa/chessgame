@@ -13,7 +13,7 @@ data class ChessPosition (val column: Char, val row: Int) {
         return "$column$row"
     }
 
-    fun toPosition() = Position(8 - row, column - 'a')
+    fun  toPosition() = Position(8 - row, column - 'a')
 
     companion object {
 

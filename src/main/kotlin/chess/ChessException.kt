@@ -1,5 +1,7 @@
 package chess
 
+import board.BoardException
+
 class ChessException(
     msg: String,
-) : RuntimeException(msg)
+) : BoardException(msg)

@@ -3,7 +3,6 @@ package board
 abstract class Piece(protected val board: Board) {
     var position: Position? = null
 
-    // Função abstrata
     abstract fun possibleMoves(): Array<BooleanArray>
 
     fun possibleMove(position: Position): Boolean {

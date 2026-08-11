@@ -24,6 +24,28 @@ class ChessMatch {
         return mat
     }
 
+    fun performChessMove(sourcePosition : ChessPosition, targetPosition : ChessPosition) : Piece? {
+        val source = sourcePosition.toPosition()
+        val target = targetPosition.toPosition()
+        validateSourcePosition(source)
+        return makeMove(source, target)
+    }
+
+    private fun makeMove(source: Position, target: Position) : Piece? {
+        val piece = board.removePiece(source) ?: throw BoardException("No piece found at source position")
+
+        val capturedPiece = board.removePiece(target)
+
+        board.placePiece(piece, target)
+
+        return capturedPiece
+    }
+
+    private fun validateSourcePosition(source: Position) {
+        if (!board.thereIsAPiece(source))
+            throw ChessException("There is no piece on source position: $source")
+    }
+
     private fun placeNewPiece(column: Char, row: Int, piece: ChessPiece) {
         board.placePiece(piece, ChessPosition(column, row).toPosition())
     }

@@ -1,5 +1,5 @@
 package board
 
-class BoardException(
+open class BoardException(
     msg: String,
 ) : RuntimeException(msg)
