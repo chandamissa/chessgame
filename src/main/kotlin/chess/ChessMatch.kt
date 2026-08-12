@@ -16,8 +16,7 @@ class ChessMatch {
     }
 
     fun getPieces(): Array<Array<ChessPiece?>> {
-        // Cria matriz 8x8 de peças
-        val mat = Array(board.rows) { arrayOfNulls<ChessPiece>(board.columns) }
+        val mat = Array(board.rows) { arrayOfNulls<ChessPiece>(board.columns) } // Matriz 8x8
 
         for (i in 0 until board.rows) {
             for (j in 0 until board.columns) {
@@ -32,6 +31,7 @@ class ChessMatch {
         val source = sourcePosition.toPosition()
         val target = targetPosition.toPosition()
         validateSourcePosition(source)
+        validateTargetPosition(source, target)
         return makeMove(source, target)
     }
 
@@ -51,6 +51,14 @@ class ChessMatch {
 
         if (!piece.isThereAnyPossibleMove()) {
             throw ChessException("There is no possible moves for the chosen piece")
+        }
+    }
+
+    private fun validateTargetPosition(source: Position, target: Position) {
+        val piece = board.piece(source) ?: throw ChessException("There is no piece on source position")
+
+        if (!piece.possibleMove(target)) {
+            throw ChessException("The chosen piece can't move to target position")
         }
     }
 
