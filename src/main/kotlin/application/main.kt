@@ -14,7 +14,7 @@ fun main() {
         try {
             UI.clearScreen()
 
-            printBoard(chessMatch.getPieces())
+            UI.printMatch(chessMatch)
 
             print("\nSource: ")
             val source = UI.readChessPosition()

@@ -10,8 +10,15 @@ import pieces.Rook
 class ChessMatch {
 
     private val board = Board(8, 8)
+    var currentPlayer: Colour = Colour.WHITE
+        private set
+    var turn: Int = 1
+        private set
 
     init {
+        board
+        turn
+        currentPlayer
         initialSetup()
     }
 
@@ -40,6 +47,7 @@ class ChessMatch {
         val target = targetPosition.toPosition()
         validateSourcePosition(source)
         validateTargetPosition(source, target)
+        nextTurn()
         return makeMove(source, target)
     }
 
@@ -54,12 +62,15 @@ class ChessMatch {
     }
 
     private fun validateSourcePosition(position: Position) {
-        val piece = board.piece(position)
+        val piece = board.piece(position) as? ChessPiece
             ?: throw ChessException("There is no piece on source position")
 
-        if (!piece.isThereAnyPossibleMove()) {
+        if (currentPlayer != piece.colour)
+            throw ChessException("The chosen piece is not yours")
+
+        if (!piece.isThereAnyPossibleMove())
             throw ChessException("There is no possible moves for the chosen piece")
-        }
+
     }
 
     private fun validateTargetPosition(source: Position, target: Position) {
@@ -68,6 +79,11 @@ class ChessMatch {
         if (!piece.possibleMove(target)) {
             throw ChessException("The chosen piece can't move to target position")
         }
+    }
+
+    private fun nextTurn() {
+        turn++
+        currentPlayer = if (currentPlayer == Colour.WHITE) Colour.BLACK else Colour.WHITE
     }
 
     private fun placeNewPiece(column: Char, row: Int, piece: ChessPiece) {

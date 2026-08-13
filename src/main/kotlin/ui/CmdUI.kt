@@ -44,6 +44,12 @@ object UI {
         }
     }
 
+    fun printMatch(chessMatch: ChessMatch) {
+        printBoard(chessMatch.getPieces())
+        println()
+        println("Turn: ${chessMatch.turn}")
+        println("Waiting player: ${chessMatch.currentPlayer}")
+    }
 
     fun printBoard(pieces: Array<Array<ChessPiece?>>) {
         for (i in pieces.indices) {
