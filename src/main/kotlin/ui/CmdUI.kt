@@ -19,7 +19,7 @@ object UI {
 //    const val ANSI_RED_BACKGROUND = "\u001B[41m"
 //    const val ANSI_GREEN_BACKGROUND = "\u001B[42m"
 //    const val ANSI_YELLOW_BACKGROUND = "\u001B[43m"
-//    const val ANSI_BLUE_BACKGROUND = "\u001B[44m"
+    const val ANSI_BLUE_BACKGROUND = "\u001B[44m"
 //    const val ANSI_PURPLE_BACKGROUND = "\u001B[45m"
 //    const val ANSI_CYAN_BACKGROUND = "\u001B[46m"
 //    const val ANSI_WHITE_BACKGROUND = "\u001B[47m"
@@ -49,16 +49,31 @@ object UI {
         for (i in pieces.indices) {
             print("${8 - i} ")
             for (j in pieces[i].indices) {
-                printPiece(pieces[i][j])
+                printPiece(pieces[i][j], false)
             }
             println()
         }
         println("  a b c d e f g h")
     }
 
-    private fun printPiece(piece: ChessPiece?) {
+    fun printBoard(pieces: Array<Array<ChessPiece?>>, possibleMoves: Array<BooleanArray>) {
+        for (i in pieces.indices) {
+            print("${8 - i} ")
+            for (j in pieces[i].indices) {
+                printPiece(pieces[i][j], possibleMoves[i][j])
+            }
+            println()
+        }
+        println("  a b c d e f g h")
+    }
+
+    private fun printPiece(piece: ChessPiece?, background: Boolean) {
+        if (background) {
+            print(ANSI_BLUE_BACKGROUND)
+        }
+
         if (piece == null) {
-            print("-")
+            print("-$ANSI_RESET")
         } else {
             if (piece.colour == Colour.WHITE) {
                 print("$ANSI_WHITE$piece$ANSI_RESET")

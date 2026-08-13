@@ -27,6 +27,14 @@ class ChessMatch {
         return mat
     }
 
+    fun possibleMoves(sourcePosition: ChessPosition) : Array<BooleanArray> {
+        val position = sourcePosition.toPosition()
+
+        validateSourcePosition(position)
+
+        return board.piece(position)!!.possibleMoves()
+    }
+
     fun performChessMove(sourcePosition: ChessPosition, targetPosition: ChessPosition): Piece? {
         val source = sourcePosition.toPosition()
         val target = targetPosition.toPosition()

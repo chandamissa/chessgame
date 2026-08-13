@@ -4,7 +4,7 @@ import board.Board
 import board.Piece
 import board.Position
 
-abstract class   ChessPiece(
+abstract class ChessPiece(
     board: Board,
     val colour: Colour
 ) : Piece(board) {
@@ -13,7 +13,7 @@ abstract class   ChessPiece(
 
     protected fun isThereOpponentPiece(position: Position): Boolean {
         val p = board.piece(position) as? ChessPiece
-        return  (p != null && p.colour != colour)
+        return (p != null && p.colour != colour)
     }
 
 }

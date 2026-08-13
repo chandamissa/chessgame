@@ -15,12 +15,15 @@ fun main() {
             UI.clearScreen()
 
             printBoard(chessMatch.getPieces())
-            println()
 
-            print("Source: ")
+            print("\nSource: ")
             val source = UI.readChessPosition()
 
-            print("Target: ")
+            val possibleMoves = chessMatch.possibleMoves(source)
+            UI.clearScreen()
+            printBoard(chessMatch.getPieces(), possibleMoves)
+
+            print("\nTarget: ")
             val target = UI.readChessPosition()
 
             println()
