@@ -1,7 +1,9 @@
 package ui
 
 import chess.*
+import java.util.Arrays
 import java.util.InputMismatchException
+import java.util.stream.Collectors
 
 object UI {
 
@@ -44,10 +46,11 @@ object UI {
         }
     }
 
-    fun printMatch(chessMatch: ChessMatch) {
+    fun printMatch(chessMatch: ChessMatch, captured: List<ChessPiece>) {
         printBoard(chessMatch.getPieces())
         println()
-        println("Turn: ${chessMatch.turn}")
+        printCapturedPieces(captured)
+        println("\nTurn: ${chessMatch.turn}")
         println("Waiting player: ${chessMatch.currentPlayer}")
     }
 
@@ -88,5 +91,16 @@ object UI {
             }
         }
         print(" ")
+    }
+
+    private fun printCapturedPieces(captured: List<ChessPiece>) {
+
+        val white = captured.filter { it.colour == Colour.WHITE }
+        val black = captured.filter { it.colour == Colour.BLACK }
+
+        println("Captured pieces:")
+
+        println("White: $ANSI_WHITE$white$ANSI_RESET")
+        println("Black: $ANSI_YELLOW$black$ANSI_RESET")
     }
 }

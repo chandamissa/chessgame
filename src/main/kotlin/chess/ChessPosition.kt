@@ -2,7 +2,11 @@ package chess
 
 import board.Position
 
-data class ChessPosition (val column: Char, val row: Int) {
+data class ChessPosition(
+    val column: Char,
+    val row: Int
+) {
+
     init {
         if (column !in 'a'..'h' || row !in 1..8) {
             throw ChessException("Error instantiating ChessPosition. Valid values are from a1 to h8.")
@@ -13,7 +17,7 @@ data class ChessPosition (val column: Char, val row: Int) {
         return "$column$row"
     }
 
-    fun  toPosition() = Position(8 - row, column - 'a')
+    fun toPosition() = Position(8 - row, column - 'a')
 
     companion object {
 

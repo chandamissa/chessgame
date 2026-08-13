@@ -3,18 +3,20 @@ package application
 import board.BoardException
 import chess.ChessException
 import chess.ChessMatch
+import chess.ChessPiece
 import ui.UI
 import ui.UI.printBoard
 import java.util.InputMismatchException
 
 fun main() {
     val chessMatch = ChessMatch()
+    val captured = mutableListOf<ChessPiece>()
 
     while (true) {
         try {
             UI.clearScreen()
 
-            UI.printMatch(chessMatch)
+            UI.printMatch(chessMatch, captured)
 
             print("\nSource: ")
             val source = UI.readChessPosition()
@@ -29,6 +31,10 @@ fun main() {
             println()
 
             val capturedPiece = chessMatch.performChessMove(source, target)
+
+            if (capturedPiece != null) {
+                captured.add(capturedPiece as ChessPiece)
+            }
 
         } catch (e: ChessException) {
             println("\nError: ${e.message}")

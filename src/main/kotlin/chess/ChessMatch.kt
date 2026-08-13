@@ -15,6 +15,10 @@ class ChessMatch {
     var turn: Int = 1
         private set
 
+    private val piecesOnTheBoard: MutableList<Piece> = mutableListOf()
+    private val capturedPieces: MutableList<Piece> = mutableListOf()
+
+
     init {
         board
         turn
@@ -58,6 +62,11 @@ class ChessMatch {
 
         board.placePiece(piece, target)
 
+        if (capturedPiece != null) {
+            piecesOnTheBoard.remove(capturedPiece)
+            capturedPieces.add(capturedPiece)
+        }
+
         return capturedPiece
     }
 
@@ -88,6 +97,7 @@ class ChessMatch {
 
     private fun placeNewPiece(column: Char, row: Int, piece: ChessPiece) {
         board.placePiece(piece, ChessPosition(column, row).toPosition())
+        piecesOnTheBoard.add(piece)
     }
 
     private fun initialSetup() {
