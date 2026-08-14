@@ -6,6 +6,7 @@ import chess.ChessPiece
 import chess.Colour
 
 class Pawn (board: Board, colour: Colour) : ChessPiece(board, colour) {
+
     override fun possibleMoves(): Array<BooleanArray> {
         val mat = Array(board.rows) { BooleanArray(board.columns) }
         val p = position ?: return mat

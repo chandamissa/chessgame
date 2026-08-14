@@ -1,9 +1,7 @@
 package pieces
 
-import board.Board
-import board.Position
-import chess.ChessPiece
-import chess.Colour
+import board.*
+import chess.*
 
  class Rook(board: Board, colour: Colour) : ChessPiece(board, colour) {
 
