@@ -1,11 +1,7 @@
 package chess
 
-import board.Board
-import board.BoardException
-import board.Piece
-import board.Position
-import pieces.King
-import pieces.Rook
+import board.*
+import pieces.*
 
 class ChessMatch {
 
@@ -190,12 +186,42 @@ class ChessMatch {
     }
 
     private fun initialSetup() {
-        placeNewPiece('h', 7, Rook(board, Colour.WHITE))
-        placeNewPiece('d', 1, Rook(board, Colour.WHITE))
+        // --- (WHITE) ---
+        placeNewPiece('a', 1, Rook(board, Colour.WHITE))
+//        placeNewPiece('b', 1, Knight(board, Colour.WHITE))
+//        placeNewPiece('c', 1, Bishop(board, Colour.WHITE))
+//        placeNewPiece('d', 1, Queen(board, Colour.WHITE))
         placeNewPiece('e', 1, King(board, Colour.WHITE))
+//        placeNewPiece('f', 1, Bishop(board, Colour.WHITE))
+//        placeNewPiece('g', 1, Knight(board, Colour.WHITE))
+        placeNewPiece('h', 1, Rook(board, Colour.WHITE))
 
-        placeNewPiece('b', 8, Rook(board, Colour.BLACK))
-        placeNewPiece('a', 8, King(board, Colour.BLACK))
+        placeNewPiece('a', 2, Pawn(board, Colour.WHITE))
+        placeNewPiece('b', 2, Pawn(board, Colour.WHITE))
+        placeNewPiece('c', 2, Pawn(board, Colour.WHITE))
+        placeNewPiece('d', 2, Pawn(board, Colour.WHITE))
+        placeNewPiece('e', 2, Pawn(board, Colour.WHITE))
+        placeNewPiece('f', 2, Pawn(board, Colour.WHITE))
+        placeNewPiece('g', 2, Pawn(board, Colour.WHITE))
+        placeNewPiece('h', 2, Pawn(board, Colour.WHITE))
 
+        // --- (BLACK) ---
+        placeNewPiece('a', 8, Rook(board, Colour.BLACK))
+//        placeNewPiece('b', 8, Knight(board, Colour.BLACK))
+//        placeNewPiece('c', 8, Bishop(board, Colour.BLACK))
+//        placeNewPiece('d', 8, Queen(board, Colour.BLACK))
+        placeNewPiece('e', 8, King(board, Colour.BLACK))
+//        placeNewPiece('f', 8, Bishop(board, Colour.BLACK))
+//        placeNewPiece('g', 8, Knight(board, Colour.BLACK))
+        placeNewPiece('h', 8, Rook(board, Colour.BLACK))
+
+        placeNewPiece('a', 7, Pawn(board, Colour.BLACK))
+        placeNewPiece('b', 7, Pawn(board, Colour.BLACK))
+        placeNewPiece('c', 7, Pawn(board, Colour.BLACK))
+        placeNewPiece('d', 7, Pawn(board, Colour.BLACK))
+        placeNewPiece('e', 7, Pawn(board, Colour.BLACK))
+        placeNewPiece('f', 7, Pawn(board, Colour.BLACK))
+        placeNewPiece('g', 7, Pawn(board, Colour.BLACK))
+        placeNewPiece('h', 7, Pawn(board, Colour.BLACK))
     }
 }
