@@ -52,10 +52,15 @@ object UI {
         println()
         printCapturedPieces(captured)
         println("\nTurn: ${chessMatch.turn}")
-        println("Waiting player: ${chessMatch.currentPlayer}")
 
-        if (chessMatch.check) {
-            println("CHECK!")
+        if (!chessMatch.checkMate) {
+            println("Waiting player: ${chessMatch.currentPlayer}")
+            if (chessMatch.check) {
+                println("\nCHECK!")
+            }
+        } else {
+            println("CHECKMATE!")
+            println("Winner: ${chessMatch.currentPlayer}")
         }
     }
 

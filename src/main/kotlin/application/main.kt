@@ -18,7 +18,7 @@ fun main() {
 //        canvas.drawPieces(chessMatch.getPieces())
 //    }
 
-    while (true) {
+    while (!chessMatch.checkMate) {
         try {
             UI.clearScreen()
 
@@ -62,5 +62,6 @@ fun main() {
         }
 
     }
-
+    UI.clearScreen()
+    UI.printMatch(chessMatch, captured)
 }
