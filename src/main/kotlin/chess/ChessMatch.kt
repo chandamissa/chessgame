@@ -76,6 +76,8 @@ class ChessMatch {
     private fun makeMove(source: Position, target: Position): Piece? {
         val piece = board.removePiece(source) ?: throw BoardException("No piece found at source position")
 
+        (piece as? ChessPiece)?.increaseMoveCount()
+
         val capturedPiece = board.removePiece(target)
 
         board.placePiece(piece, target)
@@ -90,6 +92,9 @@ class ChessMatch {
 
     private fun undoMove(source: Position, target: Position, capturedPiece: Piece?) {
         val piece = board.removePiece(target) ?: throw BoardException("No piece found at position")
+
+        (piece as? ChessPiece)?.decreaseMoveCount()
+
         board.placePiece(piece, source)
 
         if (capturedPiece != null) {

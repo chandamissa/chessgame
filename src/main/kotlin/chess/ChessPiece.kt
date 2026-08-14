@@ -9,12 +9,16 @@ abstract class ChessPiece(
     val colour: Colour
 ) : Piece(board) {
 
-    private var moveCount: Int = 0
+    var moveCount: Int = 0
+        private set
 
     protected fun isThereOpponentPiece(position: Position): Boolean {
         val p = board.piece(position) as? ChessPiece
         return (p != null && p.colour != colour)
     }
+
+    fun increaseMoveCount() = moveCount++
+    fun decreaseMoveCount() = moveCount--
 
     val chessPosition: ChessPosition?
         get() = position?.let { ChessPosition.fromPosition(it) }
