@@ -23,7 +23,6 @@ data class ChessPosition(
 
         fun fromPosition(position: Position): ChessPosition {
             val column = ('a' + position.col)
-
             val row = 8 - position.row
 
             return ChessPosition(column, row)

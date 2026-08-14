@@ -16,4 +16,7 @@ abstract class ChessPiece(
         return (p != null && p.colour != colour)
     }
 
+    val chessPosition: ChessPosition?
+        get() = position?.let { ChessPosition.fromPosition(it) }
+
 }

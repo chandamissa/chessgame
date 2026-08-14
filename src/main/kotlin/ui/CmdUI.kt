@@ -4,6 +4,7 @@ import chess.*
 import java.util.Arrays
 import java.util.InputMismatchException
 import java.util.stream.Collectors
+import kotlin.math.sign
 
 object UI {
 
@@ -52,6 +53,10 @@ object UI {
         printCapturedPieces(captured)
         println("\nTurn: ${chessMatch.turn}")
         println("Waiting player: ${chessMatch.currentPlayer}")
+
+        if (chessMatch.check) {
+            println("CHECK!")
+        }
     }
 
     fun printBoard(pieces: Array<Array<ChessPiece?>>) {

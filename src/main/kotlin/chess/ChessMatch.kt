@@ -10,9 +10,14 @@ import pieces.Rook
 class ChessMatch {
 
     private val board = Board(8, 8)
+
     var currentPlayer: Colour = Colour.WHITE
         private set
+
     var turn: Int = 1
+        private set
+
+    var check: Boolean = false
         private set
 
     private val piecesOnTheBoard: MutableList<Piece> = mutableListOf()
@@ -20,9 +25,6 @@ class ChessMatch {
 
 
     init {
-        board
-        turn
-        currentPlayer
         initialSetup()
     }
 
@@ -46,13 +48,25 @@ class ChessMatch {
         return board.piece(position)!!.possibleMoves()
     }
 
-    fun performChessMove(sourcePosition: ChessPosition, targetPosition: ChessPosition): Piece? {
+    fun performChessMove(sourcePosition: ChessPosition, targetPosition: ChessPosition): ChessPiece? {
         val source = sourcePosition.toPosition()
         val target = targetPosition.toPosition()
+
         validateSourcePosition(source)
         validateTargetPosition(source, target)
+
+        val capturedPiece = makeMove(source, target)
+
+        if (testCheck(currentPlayer)) {
+            undoMove(source, target, capturedPiece as? ChessPiece)
+            throw ChessException("You can't put yourself in check")
+        }
+
+        check = testCheck(opponent(currentPlayer))
+
         nextTurn()
-        return makeMove(source, target)
+
+        return capturedPiece as? ChessPiece
     }
 
     private fun makeMove(source: Position, target: Position): Piece? {
@@ -68,6 +82,17 @@ class ChessMatch {
         }
 
         return capturedPiece
+    }
+
+    private fun undoMove(source: Position, target: Position, capturedPiece: Piece?) {
+        val piece = board.removePiece(target) ?: throw BoardException("No piece found at position")
+        board.placePiece(piece, source)
+
+        if (capturedPiece != null) {
+            board.placePiece(capturedPiece, target)
+            capturedPieces.remove(capturedPiece)
+            piecesOnTheBoard.add(capturedPiece)
+        }
     }
 
     private fun validateSourcePosition(position: Position) {
@@ -93,6 +118,30 @@ class ChessMatch {
     private fun nextTurn() {
         turn++
         currentPlayer = if (currentPlayer == Colour.WHITE) Colour.BLACK else Colour.WHITE
+    }
+
+    private fun opponent(colour: Colour) =
+        if (colour == Colour.WHITE) Colour.BLACK else Colour.WHITE
+
+    private fun king(colour: Colour) : ChessPiece {
+        val list = piecesOnTheBoard
+            .filterIsInstance<ChessPiece>() // Transforms 'it' in ChessPiece
+            .filter { it.colour == colour }
+
+        return list.find { it is King } ?:
+
+        throw IllegalStateException("There is no $colour king on the board")
+    }
+
+    private fun testCheck(colour: Colour) : Boolean {
+        val kingPosition = king(colour).position ?: return false
+
+        val opponentsPieces = piecesOnTheBoard
+            .filterIsInstance<ChessPiece>()
+            .filter { it.colour == opponent(colour) }
+
+        return opponentsPieces.any { it.possibleMove(kingPosition) }
+
     }
 
     private fun placeNewPiece(column: Char, row: Int, piece: ChessPiece) {

@@ -6,11 +6,17 @@ import chess.ChessMatch
 import chess.ChessPiece
 import ui.UI
 import ui.UI.printBoard
-import java.util.InputMismatchException
+import java.util.*
 
 fun main() {
     val chessMatch = ChessMatch()
     val captured = mutableListOf<ChessPiece>()
+
+//    onStart {
+//        val canvas = Canvas(CANVAS_SIZE, CANVAS_SIZE, BLACK)
+//        canvas.printBoard()
+//        canvas.drawPieces(chessMatch.getPieces())
+//    }
 
     while (true) {
         try {
@@ -33,8 +39,9 @@ fun main() {
             val capturedPiece = chessMatch.performChessMove(source, target)
 
             if (capturedPiece != null) {
-                captured.add(capturedPiece as ChessPiece)
+                captured.add(capturedPiece)
             }
+
 
         } catch (e: ChessException) {
             println("\nError: ${e.message}")
@@ -53,12 +60,7 @@ fun main() {
             println("Press Enter to try again...")
             readln()
         }
-    }
 
-//    onStart {
-//        val canvas = Canvas(CANVAS_SIZE, CANVAS_SIZE, BLACK)
-//        canvas.printBoard()
-//        canvas.drawPieces(chessMatch.getPieces())
-//    }
+    }
 
 }
