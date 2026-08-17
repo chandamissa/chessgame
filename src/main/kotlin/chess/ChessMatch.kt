@@ -20,6 +20,9 @@ class ChessMatch {
     var checkMate: Boolean = false
         private set
 
+    var enPassantVulnerable: ChessPiece? = null
+        private set
+
     private val piecesOnTheBoard: MutableList<Piece> = mutableListOf()
     private val capturedPieces: MutableList<Piece> = mutableListOf()
 
@@ -58,12 +61,21 @@ class ChessMatch {
             throw ChessException("You can't put yourself in check")
         }
 
+        val movedPiece = board.piece(target) as ChessPiece
+
         check = testCheck(opponent(currentPlayer))
 
         if (testCheckMate(opponent(currentPlayer))) {
             checkMate = true
         } else {
             nextTurn()
+        }
+
+        // En Passant
+        if (movedPiece is Pawn && Math.abs(source.row - target.row) == 2) {
+            enPassantVulnerable = movedPiece
+        } else {
+            enPassantVulnerable = null
         }
 
         return capturedPiece as? ChessPiece
@@ -74,7 +86,7 @@ class ChessMatch {
 
         (piece as? ChessPiece)?.increaseMoveCount()
 
-        val capturedPiece = board.removePiece(target)
+        var capturedPiece = board.removePiece(target)
         board.placePiece(piece, target)
 
         if (capturedPiece != null) {
@@ -83,6 +95,24 @@ class ChessMatch {
         }
 
         castling(piece, target, source)
+
+        // En Passant
+        if (piece is Pawn) {
+            if (source.col != target.col && capturedPiece == null) {
+                var pawnPosition: Position? = null
+                if (piece.colour == Colour.WHITE) {
+                    pawnPosition = Position(target.row + 1, target.col)
+                } else {
+                    pawnPosition = Position(target.row - 1, target.col)
+                }
+                capturedPiece = board.removePiece(pawnPosition)
+
+                capturedPiece?.let {
+                    capturedPieces.add(it)
+                    piecesOnTheBoard.remove(it)
+                }
+            }
+        }
 
         return capturedPiece
     }
@@ -164,6 +194,23 @@ class ChessMatch {
         }
 
         undoCastling(piece, target, source)
+
+        if (piece is Pawn) {
+            if (source.col != target.col && capturedPiece == enPassantVulnerable) {
+                val pawn = board.removePiece(target) as ChessPiece
+
+                var pawnPosition: Position? = null
+
+                if (piece.colour == Colour.WHITE) {
+                    pawnPosition = Position(3, target.col)
+                } else {
+                    pawnPosition = Position(4, target.col)
+                }
+
+                board.placePiece(pawn, pawnPosition)
+                
+            }
+        }
     }
 
     private fun validateSourcePosition(position: Position) {
@@ -250,14 +297,14 @@ class ChessMatch {
         placeNewPiece('g', 1, Knight(board, Colour.WHITE))
         placeNewPiece('h', 1, Rook(board, Colour.WHITE))
 
-        placeNewPiece('a', 2, Pawn(board, Colour.WHITE))
-        placeNewPiece('b', 2, Pawn(board, Colour.WHITE))
-        placeNewPiece('c', 2, Pawn(board, Colour.WHITE))
-        placeNewPiece('d', 2, Pawn(board, Colour.WHITE))
-        placeNewPiece('e', 2, Pawn(board, Colour.WHITE))
-        placeNewPiece('f', 2, Pawn(board, Colour.WHITE))
-        placeNewPiece('g', 2, Pawn(board, Colour.WHITE))
-        placeNewPiece('h', 2, Pawn(board, Colour.WHITE))
+        placeNewPiece('a', 2, Pawn(board, Colour.WHITE, this))
+        placeNewPiece('b', 2, Pawn(board, Colour.WHITE, this))
+        placeNewPiece('c', 2, Pawn(board, Colour.WHITE, this))
+        placeNewPiece('d', 2, Pawn(board, Colour.WHITE, this))
+        placeNewPiece('e', 2, Pawn(board, Colour.WHITE, this))
+        placeNewPiece('f', 2, Pawn(board, Colour.WHITE, this))
+        placeNewPiece('g', 2, Pawn(board, Colour.WHITE, this))
+        placeNewPiece('h', 2, Pawn(board, Colour.WHITE, this))
 
         // --- (BLACK) ---
         placeNewPiece('a', 8, Rook(board, Colour.BLACK))
@@ -269,13 +316,13 @@ class ChessMatch {
         placeNewPiece('g', 8, Knight(board, Colour.BLACK))
         placeNewPiece('h', 8, Rook(board, Colour.BLACK))
 
-        placeNewPiece('a', 7, Pawn(board, Colour.BLACK))
-        placeNewPiece('b', 7, Pawn(board, Colour.BLACK))
-        placeNewPiece('c', 7, Pawn(board, Colour.BLACK))
-        placeNewPiece('d', 7, Pawn(board, Colour.BLACK))
-        placeNewPiece('e', 7, Pawn(board, Colour.BLACK))
-        placeNewPiece('f', 7, Pawn(board, Colour.BLACK))
-        placeNewPiece('g', 7, Pawn(board, Colour.BLACK))
-        placeNewPiece('h', 7, Pawn(board, Colour.BLACK))
+        placeNewPiece('a', 7, Pawn(board, Colour.BLACK, this))
+        placeNewPiece('b', 7, Pawn(board, Colour.BLACK, this))
+        placeNewPiece('c', 7, Pawn(board, Colour.BLACK, this))
+        placeNewPiece('d', 7, Pawn(board, Colour.BLACK, this))
+        placeNewPiece('e', 7, Pawn(board, Colour.BLACK, this))
+        placeNewPiece('f', 7, Pawn(board, Colour.BLACK, this))
+        placeNewPiece('g', 7, Pawn(board, Colour.BLACK, this))
+        placeNewPiece('h', 7, Pawn(board, Colour.BLACK, this))
     }
 }
