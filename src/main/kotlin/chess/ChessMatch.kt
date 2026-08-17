@@ -2,6 +2,7 @@ package chess
 
 import board.*
 import pieces.*
+import kotlin.math.abs
 
 class ChessMatch {
 
@@ -22,28 +23,24 @@ class ChessMatch {
     private val piecesOnTheBoard: MutableList<Piece> = mutableListOf()
     private val capturedPieces: MutableList<Piece> = mutableListOf()
 
-
     init {
         initialSetup()
     }
 
     fun getPieces(): Array<Array<ChessPiece?>> {
-        val mat = Array(board.rows) { arrayOfNulls<ChessPiece>(board.columns) } // Matriz 8x8
+        val mat = Array(board.rows) { arrayOfNulls<ChessPiece>(board.columns) }
 
         for (i in 0 until board.rows) {
             for (j in 0 until board.columns) {
                 mat[i][j] = board.piece(i, j) as ChessPiece?
             }
         }
-
         return mat
     }
 
     fun possibleMoves(sourcePosition: ChessPosition): Array<BooleanArray> {
         val position = sourcePosition.toPosition()
-
         validateSourcePosition(position)
-
         return board.piece(position)!!.possibleMoves()
     }
 
@@ -63,8 +60,11 @@ class ChessMatch {
 
         check = testCheck(opponent(currentPlayer))
 
-        if (testCheckMate(opponent(currentPlayer))) checkMate = true
-        else nextTurn()
+        if (testCheckMate(opponent(currentPlayer))) {
+            checkMate = true
+        } else {
+            nextTurn()
+        }
 
         return capturedPiece as? ChessPiece
     }
@@ -75,7 +75,6 @@ class ChessMatch {
         (piece as? ChessPiece)?.increaseMoveCount()
 
         val capturedPiece = board.removePiece(target)
-
         board.placePiece(piece, target)
 
         if (capturedPiece != null) {
@@ -83,14 +82,79 @@ class ChessMatch {
             capturedPieces.add(capturedPiece)
         }
 
+        castling(piece, target, source)
+
         return capturedPiece
+    }
+
+    private fun castling(piece: Piece, target: Position, source: Position) {
+        // #castling kingside rook
+        if (piece is King && target.col == source.col + 2) {
+            val sourceR = Position(source.row, source.col + 3)
+            val targetR = Position(source.row, source.col + 1)
+            val rook = board.removePiece(sourceR) as ChessPiece
+            board.placePiece(rook, targetR)
+            rook.increaseMoveCount()
+        }
+
+        // #castling queenside rook
+        if (piece is King && target.col == source.col - 2) {
+            val sourceR = Position(source.row, source.col - 4)
+            val targetR = Position(source.row, source.col - 1)
+            val rook = board.removePiece(sourceR) as ChessPiece
+            board.placePiece(rook, targetR)
+            rook.increaseMoveCount()
+        }
+    }
+
+    fun isPositionAttacked(targetPosition: Position, opponentColour: Colour): Boolean {
+        val opponentPieces = piecesOnTheBoard
+            .filterIsInstance<ChessPiece>()
+            .filter { it.colour == opponentColour }
+
+        for (p in opponentPieces) {
+            if (p is King) {
+                val kPos = p.position ?: continue
+                val rowDiff = abs(kPos.row - targetPosition.row)
+                val colDiff = abs(kPos.col - targetPosition.col)
+
+                if (rowDiff <= 1 && colDiff <= 1) {
+                    return true
+                }
+            } else {
+                val mat = p.possibleMoves()
+                if (mat[targetPosition.row][targetPosition.col]) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
+    private fun undoCastling(piece: Piece, target: Position, source: Position) {
+        // #castling kingside rook
+        if (piece is King && target.col == source.col + 2) {
+            val sourceR = Position(source.row, source.col + 3)
+            val targetR = Position(source.row, source.col + 1)
+            val rook = board.removePiece(targetR) as ChessPiece
+            board.placePiece(rook, sourceR)
+            rook.decreaseMoveCount()
+        }
+
+        // #castling queenside rook
+        if (piece is King && target.col == source.col - 2) {
+            val sourceR = Position(source.row, source.col - 4)
+            val targetR = Position(source.row, source.col - 1)
+            val rook = board.removePiece(targetR) as ChessPiece
+            board.placePiece(rook, sourceR)
+            rook.decreaseMoveCount()
+        }
     }
 
     private fun undoMove(source: Position, target: Position, capturedPiece: Piece?) {
         val piece = board.removePiece(target) ?: throw BoardException("No piece found at position")
 
         (piece as? ChessPiece)?.decreaseMoveCount()
-
         board.placePiece(piece, source)
 
         if (capturedPiece != null) {
@@ -98,6 +162,8 @@ class ChessMatch {
             capturedPieces.remove(capturedPiece)
             piecesOnTheBoard.add(capturedPiece)
         }
+
+        undoCastling(piece, target, source)
     }
 
     private fun validateSourcePosition(position: Position) {
@@ -109,7 +175,6 @@ class ChessMatch {
 
         if (!piece.isThereAnyPossibleMove())
             throw ChessException("There is no possible moves for the chosen piece")
-
     }
 
     private fun validateTargetPosition(source: Position, target: Position) {
@@ -130,7 +195,7 @@ class ChessMatch {
 
     private fun king(colour: Colour): ChessPiece {
         val list = piecesOnTheBoard
-            .filterIsInstance<ChessPiece>() // Transforms 'it' in ChessPiece
+            .filterIsInstance<ChessPiece>()
             .filter { it.colour == colour }
 
         return list.find { it is King } ?: throw IllegalStateException("There is no $colour king on the board")
@@ -138,23 +203,16 @@ class ChessMatch {
 
     private fun testCheck(colour: Colour): Boolean {
         val kingPosition = king(colour).position ?: return false
-
-        val opponentsPieces = piecesOnTheBoard
-            .filterIsInstance<ChessPiece>()
-            .filter { it.colour == opponent(colour) }
-
-        return opponentsPieces.any { it.possibleMove(kingPosition) }
-
+        return isPositionAttacked(kingPosition, opponent(colour))
     }
 
     private fun testCheckMate(colour: Colour): Boolean {
-
         if (!testCheck(colour)) return false
 
         val list = piecesOnTheBoard
             .filterIsInstance<ChessPiece>()
             .filter { it.colour == colour }
-            .sortedByDescending { it is King }
+            .sortedByDescending { it is King } // Testa o Rei primeiro por eficiência
 
         for (p in list) {
             val mat = p.possibleMoves()
@@ -165,18 +223,14 @@ class ChessMatch {
                         val target = Position(i, j)
 
                         val capturedPiece = makeMove(source, target)
-
                         val isStillInCheck = testCheck(colour)
-
                         undoMove(source, target, capturedPiece)
 
                         if (!isStillInCheck) return false
-
                     }
                 }
             }
         }
-
         return true
     }
 
@@ -188,12 +242,12 @@ class ChessMatch {
     private fun initialSetup() {
         // --- (WHITE) ---
         placeNewPiece('a', 1, Rook(board, Colour.WHITE))
-//        placeNewPiece('b', 1, Knight(board, Colour.WHITE))
+        placeNewPiece('b', 1, Knight(board, Colour.WHITE))
         placeNewPiece('c', 1, Bishop(board, Colour.WHITE))
-//        placeNewPiece('d', 1, Queen(board, Colour.WHITE))
-        placeNewPiece('e', 1, King(board, Colour.WHITE))
+        placeNewPiece('d', 1, Queen(board, Colour.WHITE))
+        placeNewPiece('e', 1, King(board, Colour.WHITE, this))
         placeNewPiece('f', 1, Bishop(board, Colour.WHITE))
-//        placeNewPiece('g', 1, Knight(board, Colour.WHITE))
+        placeNewPiece('g', 1, Knight(board, Colour.WHITE))
         placeNewPiece('h', 1, Rook(board, Colour.WHITE))
 
         placeNewPiece('a', 2, Pawn(board, Colour.WHITE))
@@ -207,12 +261,12 @@ class ChessMatch {
 
         // --- (BLACK) ---
         placeNewPiece('a', 8, Rook(board, Colour.BLACK))
-//        placeNewPiece('b', 8, Knight(board, Colour.BLACK))
+        placeNewPiece('b', 8, Knight(board, Colour.BLACK))
         placeNewPiece('c', 8, Bishop(board, Colour.BLACK))
-//        placeNewPiece('d', 8, Queen(board, Colour.BLACK))
-        placeNewPiece('e', 8, King(board, Colour.BLACK))
+        placeNewPiece('d', 8, Queen(board, Colour.BLACK))
+        placeNewPiece('e', 8, King(board, Colour.BLACK, this))
         placeNewPiece('f', 8, Bishop(board, Colour.BLACK))
-//        placeNewPiece('g', 8, Knight(board, Colour.BLACK))
+        placeNewPiece('g', 8, Knight(board, Colour.BLACK))
         placeNewPiece('h', 8, Rook(board, Colour.BLACK))
 
         placeNewPiece('a', 7, Pawn(board, Colour.BLACK))
