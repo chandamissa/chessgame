@@ -1,7 +1,11 @@
 package chess
 
-import board.*
+import board.Board
+import board.BoardException
+import board.Piece
+import board.Position
 import pieces.*
+import java.security.InvalidParameterException
 import kotlin.math.abs
 
 class ChessMatch {
@@ -21,6 +25,9 @@ class ChessMatch {
         private set
 
     var enPassantVulnerable: ChessPiece? = null
+        private set
+
+    var promoted: ChessPiece? = null
         private set
 
     private val piecesOnTheBoard: MutableList<Piece> = mutableListOf()
@@ -63,6 +70,16 @@ class ChessMatch {
 
         val movedPiece = board.piece(target) as ChessPiece
 
+        // Special move - promotion
+        if (movedPiece is Pawn) {
+            if (movedPiece.colour == Colour.WHITE && target.row == 0 ||
+                movedPiece.colour == Colour.BLACK && target.row == 7
+            ) {
+                promoted = board.piece(target) as ChessPiece
+                promoted = replacePromotedPiece("Q")
+            }
+        }
+
         check = testCheck(opponent(currentPlayer))
 
         if (testCheckMate(opponent(currentPlayer))) {
@@ -79,6 +96,35 @@ class ChessMatch {
         }
 
         return capturedPiece as? ChessPiece
+    }
+
+    fun replacePromotedPiece(type: String): ChessPiece {
+        val p = promoted ?: throw IllegalStateException("There is no piece to be promoted")
+
+        if (type !in listOf("B", "R", "N", "Q")) {
+            throw InvalidParameterException("Invalid type for promotion")
+        }
+
+        val pos = p.chessPosition?.toPosition() ?: throw IllegalStateException("The piece is not on the board")
+
+        val piece = board.removePiece(pos)
+        piecesOnTheBoard.remove(piece)
+
+        val newPiece = newPiece(type, p.colour)
+        board.placePiece(newPiece, pos)
+        piecesOnTheBoard.add(newPiece)
+
+        return newPiece
+    }
+
+    private fun newPiece(type: String, colour: Colour): ChessPiece {
+        return when (type) {
+            "B" -> Bishop(board, colour)
+            "R" -> Rook(board, colour)
+            "N" -> Knight(board, colour)
+            "Q" -> Queen(board, colour)
+            else -> throw InvalidParameterException("Invalid type $type")
+        }
     }
 
     private fun makeMove(source: Position, target: Position): Piece? {
@@ -208,7 +254,7 @@ class ChessMatch {
                 }
 
                 board.placePiece(pawn, pawnPosition)
-                
+
             }
         }
     }

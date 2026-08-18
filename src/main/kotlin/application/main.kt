@@ -42,7 +42,12 @@ fun main() {
                 captured.add(capturedPiece)
             }
 
-
+            if (chessMatch.promoted != null) {
+                print("Enter piece for promotion (B/N/R/Q): ")
+                val type = readln()
+                chessMatch.replacePromotedPiece(type)
+            }
+            
         } catch (e: ChessException) {
             println("\nError: ${e.message}")
             println("Press Enter to try again...")
