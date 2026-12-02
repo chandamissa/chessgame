@@ -1,10 +1,10 @@
-# ♟️ Chess Game in Kotlin
+# Chess Game in Kotlin
 
-Implementação completa do jogo de xadrez desenvolvida em **Kotlin**, com arquitetura modular que separa totalmente a lógica de domínio das interfaces de utilizador. O projeto oferece suporte tanto para execução em **linha de comandos (CMD)** como para **interface gráfica (GUI)** construída sobre a biblioteca `CanvasLib`.
+Implementação completa do jogo de xadrez desenvolvida em **Kotlin**, com arquitetura modular que separa totalmente a lógica de domínio das interfaces de utilizador. O projeto oferece suporte tanto para execução em **linha de comandos (CMD)** como para **interface gráfica (GUI)** construída sobre a biblioteca `CanvasLib` (Por desenvolver).
 
 ---
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 * **Regras Oficiais Completas:** Movimentação e captura válidas para todas as peças (Peão, Torre, Cavalo, Bispo, Dama e Rei).
 * **Jogadas Especiais:**
@@ -16,7 +16,7 @@ Implementação completa do jogo de xadrez desenvolvida em **Kotlin**, com arqui
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 * **Linguagem:** Kotlin (JVM)
 * **Build Tool:** Gradle
@@ -24,7 +24,7 @@ Implementação completa do jogo de xadrez desenvolvida em **Kotlin**, com arqui
 
 ---
 
-## 🏗️ Arquitetura do Projeto
+## Arquitetura do Projeto
 
 O código encontra-se organizado de forma a isolar as regras de negócio da camada de apresentação:
 
